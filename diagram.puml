@@ -1,0 +1,131 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class ArrayLinearList {
+  # Object[] element
+  # int size
+  + ArrayLinearList(int initialCapacity)
+  + ArrayLinearList()
+  + boolean isEmpty()
+  + int size()
+  + Object get(int index)
+  + void add(int index, Object theElement)
+  + void add(Object theElement)
+  + Object remove(int index)
+}
+
+class Chain {
+  # ChainNode firstNode
+  # int size
+  + Chain(int initialCapacity)
+  + Chain()
+  + boolean isEmpty()
+  + int size()
+  + Object get(int index)
+  + void add(int index, Object theElement)
+  + void add(Object theElement)
+  + Object remove(int index)
+}
+
+class ChainNode {
+  ~ Object element
+  ~ ChainNode next
+  + ChainNode()
+  + ChainNode(Object element)
+  + ChainNode(Object element, ChainNode next)
+}
+
+class Subject {
+  + String code
+  + String name
+  + float credit
+  + Subject(String code, String name, float credit)
+  + String toString()
+}
+
+class Major {
+  + String code
+  + String name
+  + Major(String code, String name)
+  + String toString()
+}
+
+class Lessons {
+  + Subject learned
+  + int score
+  + Lessons(Subject learned, int score)
+  + float getGPA()
+  + String getGrade()
+  + String toString()
+}
+
+class Student {
+  + String code
+  + String name
+  + String password
+  + float GPA
+  + Chain lessons
+  + Student(String code, String name, String password)
+  + Student(String studentCode)
+  + void calculateGPA()
+  + int countFailedCourses()
+  + String getMajorCode()
+  + String toString()
+}
+
+class Registration {
+  + ArrayLinearList studentList
+  + ArrayLinearList subjectList
+  + ArrayLinearList majorList
+  + Registration()
+  + void loadSubjects(String fileName)
+  + void loadMajors(String fileName)
+  + void loadExams(String fileName)
+  + void loadStudents(String fileName)
+  + Student findStudent(String code)
+  + Subject findSubject(String code)
+  + Major findMajor(String code)
+  + void displayAllSubjects()
+  + void displayAllMajors()
+  + void displayAverageGPA()
+  + void displayFailingStudents()
+  + void displayStudentsBySubject()
+  + void displayStudentsByMajor()
+}
+
+class Main {
+  + {static} void main(String[] args)
+  - {static} void studentLogin(Registration registration, Scanner scanner)
+  - {static} void studentMenu(Student student, Registration registration, Scanner scanner)
+  - {static} void displayStudentInfo(Student student, Registration registration)
+  - {static} void displayStudentCourses(Student student)
+  - {static} void displayStudentGrades(Student student)
+  - {static} void teacherLogin(Registration registration, Scanner scanner)
+  - {static} void teacherMenu(Subject subject, Registration registration, Scanner scanner)
+  - {static} void displayTeacherStudents(Subject subject, Registration registration)
+  - {static} void addStudentToSubject(Subject subject, Registration registration, Scanner scanner)
+  - {static} void removeStudentFromSubject(Subject subject, Registration registration, Scanner scanner)
+  - {static} void updateStudentGrade(Subject subject, Registration registration, Scanner scanner)
+  - {static} void deleteStudentGrade(Subject subject, Registration registration, Scanner scanner)
+  - {static} void adminLogin(Registration registration, Scanner scanner)
+  - {static} void adminMenu(Registration registration, Scanner scanner)
+  - {static} void manageSubjects(Registration registration, Scanner scanner)
+  - {static} void manageMajors(Registration registration, Scanner scanner)
+  - {static} void manageStudents(Registration registration, Scanner scanner)
+  - {static} void manageGrades(Registration registration, Scanner scanner)
+  - {static} void viewReports(Registration registration, Scanner scanner)
+}
+
+Chain *-- ChainNode
+Student *-- Chain
+Lessons --> Subject
+Registration *-- ArrayLinearList
+Registration ..> Student
+Registration ..> Subject
+Registration ..> Major
+Student o-- Lessons
+Main ..> Registration
+Main ..> Student
+Main ..> Subject
+
+@enduml

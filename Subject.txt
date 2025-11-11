@@ -1,0 +1,9 @@
+F.CSM202/Object Oriented Programming/3
+F.CSM203/Data Structures and Algorithm/3
+F.EEM200/Electrical and Electronic Engineering Fundamentals/3
+F.ITM202/Web Technologies/3
+F.NSA202/Operating System and Security/3
+F.NSM201/Computer Networks/3
+F.NSM230/Cryptography/3
+F.NSM231/Information Security/3
+S.DSM201/Discrete Structures/3

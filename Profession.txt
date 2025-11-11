@@ -1,0 +1,7 @@
+CYS/Cyber Security
+AIH/Artificial Intelligence
+CSI/Computer Science
+DSC/Data Science
+ELT/Electronics
+IOT/Internet of Things
+SWE/Software Engineering
